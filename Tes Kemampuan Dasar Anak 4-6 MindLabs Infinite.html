@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tes Kemampuan Dasar Anak - MindLabs</title>
+    
+    <!-- 1. Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. html2pdf.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+    
+    <!-- 3. Google Font (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- 4. Custom Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* bg-gray-50 */
+        }
+        
+        /* Warna Brand */
+        .brand-primary { color: #20a9e5; }
+        .bg-brand-primary { background-color: #20a9e5; }
+        .border-brand-primary { border-color: #20a9e5; }
+        
+        .brand-accent { color: #f472b6; }
+        .bg-brand-accent { background-color: #f472b6; }
+        .border-brand-accent { border-color: #f472b6; }
+
+        /* Sembunyikan screen secara default */
+        .screen {
+            display: none;
+            width: 100%;
+            min-height: 100vh;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        /* Tampilkan screen yang aktif */
+        .screen.active {
+            display: flex;
+        }
+
+        /* Animasi */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Tombol Utama */
+        .btn-primary {
+            background-color: #20a9e5;
+            color: white;
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px; /* rounded-full */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(32, 169, 229, 0.3), 0 4px 6px -2px rgba(32, 169, 229, 0.2);
+        }
+        .btn-primary:disabled {
+            background-color: #94d7f5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Tombol Sekunder */
+        .btn-accent {
+            background-color: #f472b6;
+            color: white;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px; /* rounded-full */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-accent:hover {
+            transform: scale(1.05);
+        }
+
+        /* Input Form */
+        .form-input {
+            width: 100%;
+            border: 2px solid #e2e8f0; /* border-gray-300 */
+            border-radius: 0.75rem; /* rounded-xl */
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #20a9e5;
+            box-shadow: 0 0 0 3px rgba(32, 169, 229, 0.3);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- (FITUR BARU) Timer Display -->
+    <div id="timer-display" class="fixed top-2 right-4 bg-white px-4 py-2 rounded-full shadow-lg text-lg font-bold brand-primary" style="display: none; z-index: 100;">
+        Sisa Waktu: <span id="time">15:00</span>
+    </div>
+
+    <!-- Kontainer Aplikasi Utama -->
+    <div id="app" class="w-full max-w-lg md:max-w-4xl mx-auto overflow-hidden">
+
+        <!-- ============================================= -->
+        <!-- SCREEN 1: WELCOME & REGISTRASI                 -->
+        <!-- ============================================= -->
+        <div id="welcome-screen" class="screen active flex-col justify-center items-center p-6">
+            <header class="text-center mb-8">
+                <!-- Placeholder untuk Logo MindLabs -->
+                <div class="w-24 h-24 bg-brand-primary rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                    </svg>
+                </div>
+                <h1 class="text-3xl md:text-4xl font-extrabold brand-primary">MindLabs</h1>
+                <p class="text-xl font-semibold text-gray-700 mt-2">Tes Kemampuan Dasar Anak</p>
+            </header>
+
+            <main class="w-full bg-white p-6 md:p-8 rounded-2xl shadow-xl">
+                <form id="user-form" class="space-y-5">
+                    <div>
+                        <label for="user-name" class="block text-sm font-semibold text-gray-600 mb-1.5">Nama</label>
+                        <input type="text" id="user-name" class="form-input" placeholder="Contoh: Budi">
+                    </div>
+                    <div>
+                        <label for="user-age" class="block text-sm font-semibold text-gray-600 mb-1.5">Usia (Tahun)</label>
+                        <input type="number" id="user-age" class="form-input" placeholder="Contoh: 5" min="4" max="6">
+                    </div>
+                    <button type="submit" id="start-test-btn" class="btn-primary w-full text-lg">
+                        Mulai Tes Sekarang
+                    </button>
+                    <p id="form-error" class="text-red-500 text-sm text-center hidden">Nama dan Usia (4-6 tahun) harus diisi.</p>
+                </form>
+            </main>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- SCREEN 2: INSTRUCTIONS / TRANSISI             -->
+        <!-- ============================================= -->
+        <div id="instructions-screen" class="screen flex-col justify-center items-center p-6 text-center">
+            <div class="bg-white p-8 rounded-2xl shadow-xl max-w-md w-full">
+                <h2 id="instruction-title" class="text-2xl font-bold brand-primary mb-4">Bersiap...</h2>
+                <p id="instruction-text" class="text-gray-700 text-lg mb-6">Kita akan mulai game pertama!</p>
+                <button id="next-game-btn" class="btn-primary">Mulai!</button>
+            </div>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- SCREEN 3: GAME CONTAINER                     -->
+        <!-- ============================================= -->
+        <div id="game-screen" class="screen flex-col justify-center items-center p-4">
+            
+            <!-- Game 1: Inhibisi (Go/No-Go) -->
+            <div id="game-1-inhibition" class="game-content hidden w-full h-full flex-col justify-center items-center">
+                <p id="inhibition-counter" class="text-xl font-bold text-gray-500 mb-2"></p>
+                <p class="text-lg font-semibold mb-4">Tekan lingkaran HANYA saat berwarna HIJAU!</p>
+                <!-- Stimulus Area Wrapper (Untuk Posisi Tetap) -->
+                <div class="w-48 h-48 md:w-64 md:h-64 flex items-center justify-center">
+                    <div id="go-nogo-stimulus" class="w-48 h-48 md:w-64 md:h-64 rounded-full shadow-xl cursor-pointer transition-all duration-150"
+                         style="display: none; background-color: #e0e0e0;">
+                    </div>
+                </div>
+                <!-- Feedback -->
+                <p id="inhibition-feedback" class="text-2xl font-bold mt-8 h-8"></p>
+            </div>
+
+            <!-- Game 2: Working Memory -->
+            <div id="game-2-memory" class="game-content hidden w-full h-full flex-col justify-center items-center text-center">
+                <p id="memory-counter" class="text-xl font-bold text-gray-500 mb-2"></p>
+                <p class="text-lg font-semibold mb-4">Ingat urutan gambarnya ya!</p>
+                <!-- Stimulus Area -->
+                <div id="memory-stimulus-area" class="w-48 h-48 md:w-64 md:h-64 flex items-center justify-center bg-gray-100 rounded-2xl shadow-inner">
+                    <span id="memory-item" class="text-8xl"></span>
+                </div>
+                <!-- Question Area -->
+                <div id="memory-question-area" class="hidden mt-6 w-full max-w-xs">
+                    <p id="memory-question" class="text-xl font-semibold mb-4"></p>
+                    <div id="memory-options" class="grid grid-cols-2 gap-4">
+                        <!-- Opsi akan di-generate oleh JS -->
+                    </div>
+                </div>
+                <p id="memory-feedback" class="text-2xl font-bold mt-8 h-8"></p>
+            </div>
+
+            <!-- Game 3: Cognitive Flexibility -->
+            <div id="game-3-flexibility" class="game-content hidden w-full h-full flex-col justify-center items-center text-center">
+                <p id="flexibility-counter" class="text-xl font-bold text-gray-500 mb-2"></p>
+                <p id="flexibility-rule" class="text-xl font-bold mb-6 p-3 bg-brand-accent text-white rounded-lg shadow-md">Aturan: Pilih BINTANG!</p>
+                <!-- Stimulus Area -->
+                <div id="flexibility-stimulus-area" class="grid grid-cols-2 gap-6 md:gap-10">
+                    <div id="flex-option-1" class="flex-option w-32 h-32 md:w-40 md:h-40 rounded-2xl shadow-lg cursor-pointer flex items-center justify-center transition-transform hover:scale-110">
+                        <!-- SVG akan di-generate oleh JS -->
+                    </div>
+                    <div id="flex-option-2" class="flex-option w-32 h-32 md:w-40 md:h-40 rounded-2xl shadow-lg cursor-pointer flex items-center justify-center transition-transform hover:scale-110">
+                        <!-- SVG akan di-generate oleh JS -->
+                    </div>
+                </div>
+                <p id="flexibility-feedback" class="text-2xl font-bold mt-8 h-8"></p>
+            </div>
+
+        </div>
+
+        <!-- ============================================= -->
+        <!-- SCREEN 4: RESULTS                            -->
+        <!-- ============================================= -->
+        <div id="results-screen" class="screen flex-col justify-start items-center p-4 pt-10">
+            <div class="w-full bg-white p-6 rounded-2xl shadow-xl">
+                
+                <!-- Konten Laporan untuk PDF -->
+                <div id="report-content" class="p-4" style="font-size: 90%;">
+                    <header class="text-center mb-6 pb-4 border-b-2 border-brand-primary">
+                        <h1 class="text-3xl font-extrabold brand-primary">Laporan Hasil</h1>
+                        <p class="text-xl font-semibold text-gray-700">Tes Kemampuan Dasar Anak</p>
+                    </header>
+                    
+                    <div class="mb-4">
+                        <h3 class="text-lg font-bold">Nama: <span id="result-name" class="font-normal"></span></h3>
+                        <h3 class="text-lg font-bold">Usia: <span id="result-age" class="font-normal"></span> Tahun</h3>
+                        <h3 class="text-lg font-bold">ID Tes: <span id="result-id" class="font-normal"></span></h3>
+                    </div>
+
+                    <div class="space-y-4 mb-6">
+                        <h2 class="text-xl font-bold text-gray-800">Skor Keterampilan:</h2>
+                        
+                        <!-- Skor 1: Inhibisi -->
+                        <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                            <h4 class="text-lg font-semibold brand-primary">1. Kontrol Diri (Inhibisi)</h4>
+                            <p class="text-sm text-gray-600">Kemampuan menahan diri untuk tidak merespon.</p>
+                            <p class="mt-2 font-semibold">Akurasi: <span id="result-inhibition-acc"></span>%</p>
+                            <p class="font-semibold">Waktu Reaksi (Go): <span id="result-inhibition-rt"></span> ms</p>
+                        </div>
+
+                        <!-- Skor 2: Memori Kerja -->
+                        <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                            <h4 class="text-lg font-semibold brand-primary">2. Memori Jangka Pendek</h4>
+                            <p class="text-sm text-gray-600">Kemampuan mengingat informasi singkat.</p>
+                            <p class="mt-2 font-semibold">Akurasi: <span id="result-memory-acc"></span>%</p>
+                        </div>
+
+                        <!-- Skor 3: Fleksibilitas -->
+                        <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                            <h4 class="text-lg font-semibold brand-primary">3. Fleksibilitas Berpikir</h4>
+                            <p class="text-sm text-gray-600">Kemampuan beradaptasi dengan aturan baru.</p>
+                            <p class="mt-2 font-semibold">Akurasi (Aturan Baru): <span id="result-flex-acc"></span>%</p>
+                            <p class="font-semibold">Switch Cost: <span id="result-flex-cost"></span> ms</p>
+                        </div>
+                    </div>
+                    
+                    <!-- (BARU) Skor Total -->
+                    <div class="bg-brand-primary text-white p-4 rounded-lg shadow-lg mt-6">
+                        <h4 class="text-xl font-extrabold">Total Score</h4>
+                        <p class="text-3xl font-bold mt-1"><span id="result-total-score"></span> / 100</p>
+                        <p class="text-sm opacity-90">Skor gabungan dari semua keterampilan.</p>
+                    </div>
+                    
+                    <div class="space-y-4 mt-6">
+                        <h2 class="text-xl font-bold text-gray-800">Kesimpulan & Saran</h2>
+                        <div class="bg-blue-50 border-l-4 border-brand-primary p-4 rounded-r-lg">
+                            <h4 class="font-bold">Kesimpulan</h4>
+                            <p id="result-summary" class="text-gray-700"></p>
+                        </div>
+                        <div class="bg-pink-50 border-l-4 border-brand-accent p-4 rounded-r-lg">
+                            <h4 class="font-bold">Saran Praktis</h4>
+                            <ul id="result-advice" class="list-disc list-inside text-gray-700 space-y-1">
+                                <!-- Saran di-generate oleh JS -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi (di luar konten PDF) -->
+                <div class="flex flex-col sm:flex-row gap-4 mt-8">
+                    <button id="download-pdf-btn" class="btn-primary flex-1 flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        Download PDF
+                    </button>
+                    <button id="restart-btn" class="btn-accent flex-1">
+                        Coba Lagi
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </div> <!-- Akhir #app -->
+
+
+    <!-- ============================================= -->
+    <!-- SCRIPT UTAMA APLIKASI                          -->
+    <!-- ============================================= -->
+    <script>
+        // ===================================
+        // N8N WEBHOOK (KRITIS)
+        // ===================================
+        const N8N_WEBHOOK_URL = "https://your-n8n-webhook-url"; // <-- GANTI DENGAN URL WEBHOOK N8N ANDA
+
+        // ===================================
+        // STATE APLIKASI
+        // ===================================
+        let currentUser = {
+            id: null,
+            name: "",
+            age: null
+        };
+        
+        let gameData = {
+            inhibition: [], // { trial, type ('go'/'no-go'), response ('press'/'none'), rt, correct }
+            workingMemory: [], // { trial, sequence, target, choice, correct, rt }
+            flexibility: [] // { trial, phase ('shape'/'color'), rule, choice, correct, rt }
+        };
+
+        let currentTrialData = {};
+        let trialStartTime = 0;
+        
+        // (FITUR BARU) State Timer
+        let timerInterval = null;
+        let timerSeconds = 15 * 60; // 15 menit
+        
+        // Konfigurasi Game
+        const config = {
+            inhibition: {
+                totalTrials: 16,
+                goProbability: 0.75, // 75% Go
+                stimulusDuration: 1667, // 1.5 detik (1500 / 0.9)
+                interTrialInterval: 889 // 0.8 detik (800 / 0.9)
+            },
+            memory: {
+                totalTrials: 5,
+                sequenceLength: 3,
+                presentationTime: 1111, // 1 detik per item (1000 / 0.9)
+                items: ['🍎', '🍌', '⭐', '🔵', '💚']
+            },
+            flexibility: {
+                totalTrials: 20,
+                switchAfterTrial: 10 // Ganti aturan setelah 10 trial
+                // Aturan: shape (bintang/lingkaran), color (biru/pink)
+            }
+        };
+
+        // ===================================
+        // DOM ELEMENTS
+        // ===================================
+        let screens = {};
+        let gameContents = {};
+        
+        // ===================================
+        // FUNGSI NAVIGASI
+        // ===================================
+        function showScreen(screenId) {
+            Object.values(screens).forEach(screen => {
+                screen.classList.remove('active');
+            });
+            if (screens[screenId]) {
+                screens[screenId].classList.add('active');
+            }
+        }
+        
+        function showGameContent(gameId) {
+            Object.values(gameContents).forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('flex');
+            });
+            if (gameContents[gameId]) {
+                gameContents[gameId].classList.remove('hidden');
+                gameContents[gameId].classList.add('flex');
+            }
+        }
+
+        // ===================================
+        // FUNGSI INTEGRASI N8N (KRITIS)
+        // ===================================
+        
+        /**
+         * Langkah 2: Mengirim data Awal (Nama, Usia, ID) ke N8N
+         */
+        async function sendStartDataToN8N(userInfo) {
+            // PERBAIKAN: Cek apakah URL webhook masih placeholder
+            if (N8N_WEBHOOK_URL === "https://your-n8n-webhook-url") {
+                console.warn("N8N: Webhook URL belum diatur. Lewati pengiriman data 'test_start'.");
+                console.warn("Silakan ganti N8N_WEBHOOK_URL di dalam kode dengan URL Anda.");
+                return; // Langsung keluar dari fungsi
+            }
+
+            console.log("Mengirim data awal ke N8N:", userInfo);
+            try {
+                const response = await fetch(N8N_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        event: 'test_start',
+                        user: userInfo,
+                        timestamp: new Date().toISOString()
+                    })
+                });
+
+                if (response.ok) {
+                    console.log("N8N Start Event: Sukses terkirim.");
+                } else {
+                    console.warn("N8N Start Event: Gagal mengirim data.", await response.text());
+                }
+            } catch (error) {
+                // Catat error HANYA jika fetch-nya benar-benar gagal (bukan karena placeholder)
+                console.error("Error mengirim data N8N (Start):", error);
+            }
+            // Kita tidak memblokir user, lanjutkan tes
+        }
+
+        /**
+         * Langkah 3: Mengirim data Hasil Lengkap ke N8N
+         */
+        async function sendResultDataToN8N(fullGameData) {
+            // PERBAIKAN: Cek apakah URL webhook masih placeholder
+            if (N8N_WEBHOOK_URL === "https://your-n8n-webhook-url") {
+                console.warn("N8N: Webhook URL belum diatur. Lewati pengiriman data 'test_finish'.");
+                return; // Langsung keluar dari fungsi
+            }
+
+            console.log("Mengirim data hasil lengkap ke N8N...");
+            const payload = {
+                event: 'test_finish',
+                user: currentUser,
+                results: fullGameData,
+                timestamp: new Date().toISOString()
+            };
+            
+            try {
+                const response = await fetch(N8N_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    console.log("N8N Finish Event: Sukses terkirim.");
+                } else {
+                    console.warn("N8N Finish Event: Gagal mengirim data.", await response.text());
+                }
+            } catch (error) {
+                // Catat error HANYA jika fetch-nya benar-benar gagal (bukan karena placeholder)
+                console.error("Error mengirim data N8N (Finish):", error);
+            }
+        }
+
+        // ===================================
+        // ALUR KONTROL APLIKASI
+        // ===================================
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Cache DOM elements
+            screens = {
+                welcome: document.getElementById('welcome-screen'),
+                instructions: document.getElementById('instructions-screen'),
+                game: document.getElementById('game-screen'),
+                results: document.getElementById('results-screen')
+            };
+            
+            gameContents = {
+                inhibition: document.getElementById('game-1-inhibition'),
+                memory: document.getElementById('game-2-memory'),
+                flexibility: document.getElementById('game-3-flexibility')
+            };
+
+            // Event Listener Utama
+            document.getElementById('user-form').addEventListener('submit', handleStartTest);
+            document.getElementById('next-game-btn').addEventListener('click', () => {
+                // Tombol ini akan digunakan untuk transisi antar game
+                // Logika akan ditangani oleh state machine sederhana
+                
+                // (FITUR BARU) Mulai timer saat game pertama dimulai
+                if (currentGameIndex === 0 && !timerInterval) { 
+                    startTimer();
+                }
+                
+                runGameFlow();
+            });
+            document.getElementById('download-pdf-btn').addEventListener('click', downloadPDF);
+            document.getElementById('restart-btn').addEventListener('click', () => location.reload());
+            
+            // Inisialisasi game listeners
+            initInhibitionGame();
+            initMemoryGame();
+            initFlexibilityGame();
+        });
+
+        /**
+         * Handler untuk tombol "Mulai Tes"
+         */
+        async function handleStartTest(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('user-name');
+            const ageInput = document.getElementById('user-age');
+            const errorEl = document.getElementById('form-error');
+            
+            const name = nameInput.value.trim();
+            const age = parseInt(ageInput.value);
+
+            if (!name || !age || age < 4 || age > 6) {
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            
+            errorEl.classList.add('hidden');
+            
+            // Simpan data user
+            currentUser.name = name;
+            currentUser.age = age;
+            currentUser.id = crypto.randomUUID();
+            
+            // Nonaktifkan tombol
+            document.getElementById('start-test-btn').disabled = true;
+            document.getElementById('start-test-btn').textContent = "Memuat...";
+
+            // LANGKAH 2: Kirim data ke N8N
+            await sendStartDataToN8N(currentUser);
+            
+            // Mulai alur game
+            setupInstruction("Selamat datang, " + name + "!", "Game pertama adalah tes fokus. Tekan tombol 'Mulai' kalau sudah siap.", "Mulai");
+        }
+
+        function setupInstruction(title, text, buttonText) {
+            document.getElementById('instruction-title').textContent = title;
+            document.getElementById('instruction-text').textContent = text;
+            document.getElementById('next-game-btn').textContent = buttonText;
+            showScreen('instructions');
+        }
+
+        // State machine sederhana untuk alur game
+        let currentGameIndex = 0;
+        const gameFlow = [
+            startInhibitionGame,
+            startMemoryGame,
+            startFlexibilityGame,
+            showResults
+        ];
+
+        function runGameFlow() {
+            if (currentGameIndex < gameFlow.length) {
+                gameFlow[currentGameIndex]();
+                currentGameIndex++;
+            }
+        }
+
+        // ===================================
+        // GAME 1: INHIBISI (GO/NO-GO)
+        // ===================================
+        let inhibitionTrialCount = 0;
+        let inhibitionTimeout;
+        let inhibitionStimulus;
+        let inhibitionFeedback;
+        let isClickAllowed = false;
+
+        function initInhibitionGame() {
+            inhibitionStimulus = document.getElementById('go-nogo-stimulus');
+            inhibitionFeedback = document.getElementById('inhibition-feedback');
+            inhibitionStimulus.addEventListener('click', handleInhibitionClick);
+        }
+
+        function startInhibitionGame() {
+            console.log("Mulai Game 1: Inhibisi");
+            inhibitionTrialCount = 0;
+            gameData.inhibition = [];
+            showScreen('game');
+            showGameContent('inhibition');
+            runInhibitionTrial();
+        }
+
+        function runInhibitionTrial() {
+            if (inhibitionTrialCount >= config.inhibition.totalTrials) {
+                finishInhibitionGame();
+                return;
+            }
+
+            inhibitionTrialCount++;
+            document.getElementById('inhibition-counter').textContent = `Soal ${inhibitionTrialCount} / ${config.inhibition.totalTrials}`;
+            isClickAllowed = false;
+            inhibitionStimulus.style.display = 'none';
+            inhibitionFeedback.textContent = '';
+            
+            // Inter-trial interval
+            setTimeout(() => {
+                const isGo = Math.random() < config.inhibition.goProbability;
+                const type = isGo ? 'go' : 'no-go';
+                
+                currentTrialData = {
+                    trial: inhibitionTrialCount,
+                    type: type,
+                    response: 'none',
+                    rt: null,
+                    correct: null
+                };
+                
+                inhibitionStimulus.style.backgroundColor = isGo ? '#4ade80' : '#f87171'; // green-400 / red-400
+                inhibitionStimulus.style.display = 'block';
+                isClickAllowed = true;
+                trialStartTime = performance.now();
+                
+                // Set timeout untuk trial
+                inhibitionTimeout = setTimeout(() => {
+                    handleInhibitionResponse(false); // Tidak ada klik (No-response)
+                }, config.inhibition.stimulusDuration);
+
+            }, config.inhibition.interTrialInterval);
+        }
+
+        function handleInhibitionClick() {
+            if (!isClickAllowed) return;
+            handleInhibitionResponse(true); // Ada klik
+        }
+
+        function handleInhibitionResponse(isClick) {
+            if (!isClickAllowed) return; // Mencegah klik ganda
+            
+            isClickAllowed = false;
+            clearTimeout(inhibitionTimeout);
+            
+            const rt = performance.now() - trialStartTime;
+            
+            if (isClick) {
+                // User menekan
+                currentTrialData.response = 'press';
+                currentTrialData.rt = rt;
+                if (currentTrialData.type === 'go') {
+                    currentTrialData.correct = true;
+                    showFeedback('Bagus!', 'text-green-500', inhibitionFeedback);
+                } else { // Klik di No-Go
+                    currentTrialData.correct = false;
+                    showFeedback('Ups!', 'text-red-500', inhibitionFeedback);
+                }
+            } else {
+                // User tidak menekan (timeout)
+                currentTrialData.response = 'none';
+                if (currentTrialData.type === 'go') {
+                    currentTrialData.correct = false;
+                    showFeedback('Tekan Hijaunya!', 'text-yellow-500', inhibitionFeedback);
+                } else { // Tidak klik di No-Go
+                    currentTrialData.correct = true;
+                    showFeedback('Kerja Bagus!', 'text-green-500', inhibitionFeedback);
+                }
+            }
+            
+            gameData.inhibition.push(currentTrialData);
+            runInhibitionTrial(); // Lanjut trial berikutnya
+        }
+        
+        function finishInhibitionGame() {
+            console.log("Selesai Game 1:", gameData.inhibition);
+            setupInstruction("Kerja Bagus!", "Game kedua adalah tes ingatan. Tekan 'Lanjutkan' untuk mulai.", "Lanjutkan");
+        }
+        
+        function showFeedback(text, colorClass, element) {
+            element.textContent = text;
+            element.className = `text-2xl font-bold mt-8 h-8 ${colorClass}`;
+        }
+
+        // ===================================
+        // GAME 2: WORKING MEMORY
+        // ===================================
+        let memoryTrialCount = 0;
+        let currentMemorySequence = [];
+        let memoryStimulusArea, memoryItemEl, memoryQuestionArea, memoryQuestion, memoryOptions, memoryFeedback;
+        let memoryTarget = null;
+        let memoryRule = 'last'; // Bisa 'first' atau 'last'
+        
+        function initMemoryGame() {
+            memoryStimulusArea = document.getElementById('memory-stimulus-area');
+            memoryItemEl = document.getElementById('memory-item');
+            memoryQuestionArea = document.getElementById('memory-question-area');
+            memoryQuestion = document.getElementById('memory-question');
+            memoryOptions = document.getElementById('memory-options');
+            memoryFeedback = document.getElementById('memory-feedback');
+        }
+
+        function startMemoryGame() {
+            console.log("Mulai Game 2: Memori Kerja");
+            memoryTrialCount = 0;
+            gameData.workingMemory = [];
+            showScreen('game');
+            showGameContent('memory');
+            runMemoryTrial();
+        }
+        
+        function runMemoryTrial() {
+            if (memoryTrialCount >= config.memory.totalTrials) {
+                finishMemoryGame();
+                return;
+            }
+            memoryTrialCount++;
+            document.getElementById('memory-counter').textContent = `Soal ${memoryTrialCount} / ${config.memory.totalTrials}`;
+            
+            memoryQuestionArea.classList.add('hidden');
+            memoryStimulusArea.classList.remove('hidden');
+            memoryFeedback.textContent = '';
+            
+            // Generate sekuens
+            currentMemorySequence = [];
+            let itemsCopy = [...config.memory.items];
+            for (let i = 0; i < config.memory.sequenceLength; i++) {
+                const randIndex = Math.floor(Math.random() * itemsCopy.length);
+                currentMemorySequence.push(itemsCopy.splice(randIndex, 1)[0]);
+            }
+            
+            // Tentukan target (acak, item pertama atau terakhir)
+            memoryRule = Math.random() < 0.5 ? 'first' : 'last';
+            memoryTarget = (memoryRule === 'first') ? currentMemorySequence[0] : currentMemorySequence[config.memory.sequenceLength - 1];
+
+            currentTrialData = {
+                trial: memoryTrialCount,
+                sequence: [...currentMemorySequence],
+                rule: memoryRule,
+                target: memoryTarget,
+                choice: null, correct: null, rt: null
+            };
+            
+            // Tampilkan sekuens
+            showMemorySequence(0);
+        }
+
+        function showMemorySequence(index) {
+            if (index >= currentMemorySequence.length) {
+                // Selesai menampilkan, tampilkan pertanyaan
+                memoryItemEl.textContent = '';
+                memoryStimulusArea.classList.add('hidden');
+                presentMemoryQuestion();
+                return;
+            }
+            
+            memoryItemEl.textContent = currentMemorySequence[index];
+            
+            setTimeout(() => {
+                memoryItemEl.textContent = ''; // Kosongkan antar item
+                setTimeout(() => showMemorySequence(index + 1), 333); // Waktu jeda singkat (300 / 0.9)
+            }, config.memory.presentationTime);
+        }
+        
+        function presentMemoryQuestion() {
+            memoryQuestion.textContent = `Gambar apa yang ${memoryRule === 'first' ? 'PERTAMA' : 'TERAKHIR'}?`;
+            
+            // Buat opsi
+            let options = [memoryTarget];
+            let itemsCopy = config.memory.items.filter(item => item !== memoryTarget);
+            while (options.length < 4) {
+                 const randIndex = Math.floor(Math.random() * itemsCopy.length);
+                 options.push(itemsCopy.splice(randIndex, 1)[0]);
+            }
+            // Acak opsi
+            options.sort(() => Math.random() - 0.5);
+            
+            memoryOptions.innerHTML = '';
+            options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'text-5xl p-4 bg-gray-100 rounded-lg shadow-sm hover:bg-gray-200 transition-all';
+                button.textContent = option;
+                button.onclick = () => handleMemoryChoice(option);
+                memoryOptions.appendChild(button);
+            });
+            
+            memoryQuestionArea.classList.remove('hidden');
+            trialStartTime = performance.now();
+        }
+        
+        function handleMemoryChoice(choice) {
+            const rt = performance.now() - trialStartTime;
+            currentTrialData.choice = choice;
+            currentTrialData.rt = rt;
+            currentTrialData.correct = (choice === memoryTarget);
+            
+            gameData.workingMemory.push(currentTrialData);
+            
+            showFeedback(currentTrialData.correct ? 'Benar!' : 'Kurang Tepat', 
+                          currentTrialData.correct ? 'text-green-500' : 'text-red-500',
+                         memoryFeedback);
+
+            setTimeout(runMemoryTrial, 1667); // Lanjut trial berikutnya (1500 / 0.9)
+        }
+        
+        function finishMemoryGame() {
+            console.log("Selesai Game 2:", gameData.workingMemory);
+            setupInstruction("Hebat!", "Game terakhir adalah tes ganti aturan. Perhatikan baik-baik ya!", "Lanjutkan");
+        }
+
+        // ===================================
+        // GAME 3: COGNITIVE FLEXIBILITY
+        // ===================================
+        let flexTrialCount = 0;
+        let currentFlexRule = 'shape'; // 'shape' or 'color'
+        let flexRuleText, flexStimulusArea, flexFeedback, flexOptions;
+        
+        const flexStimuli = {
+            shapes: ['star', 'circle'],
+            colors: ['#3b82f6', '#ec4899'], // blue-500, pink-500
+            colorNames: ['blue', 'pink']
+        };
+
+        const svg = {
+            star: '<svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>',
+            circle: '<svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="10" r="8" /></svg>'
+        };
+        
+        function initFlexibilityGame() {
+            flexRuleText = document.getElementById('flexibility-rule');
+            flexStimulusArea = document.getElementById('flexibility-stimulus-area');
+            flexFeedback = document.getElementById('flexibility-feedback');
+            flexOptions = [document.getElementById('flex-option-1'), document.getElementById('flex-option-2')];
+        }
+
+        function startFlexibilityGame() {
+            console.log("Mulai Game 3: Fleksibilitas");
+            flexTrialCount = 0;
+            currentFlexRule = 'shape';
+            gameData.flexibility = [];
+            showScreen('game');
+            showGameContent('flexibility');
+            runFlexibilityTrial();
+        }
+
+        function runFlexibilityTrial() {
+            if (flexTrialCount >= config.flexibility.totalTrials) {
+                finishFlexibilityGame();
+                return;
+            }
+            flexTrialCount++;
+            document.getElementById('flexibility-counter').textContent = `Soal ${flexTrialCount} / ${config.flexibility.totalTrials}`;
+            
+            // Cek apakah perlu ganti aturan
+            if (flexTrialCount > config.flexibility.switchAfterTrial) {
+                currentFlexRule = 'color';
+            }
+            
+            flexRuleText.textContent = (currentFlexRule === 'shape') ? 'Aturan: Pilih BINTANG!' : 'Aturan BARU: Pilih BIRU!';
+            flexRuleText.className = `text-xl font-bold mb-6 p-3 rounded-lg shadow-md ${currentFlexRule === 'shape' ? 'bg-brand-accent text-white' : 'bg-blue-500 text-white'}`;
+            flexFeedback.textContent = '';
+            
+            // Generate 2 stimulus unik
+            let option1 = generateFlexStimulus();
+            let option2 = generateFlexStimulus();
+            // Pastikan tidak identik
+            while (option1.shape === option2.shape && option1.colorName === option2.colorName) {
+                option2 = generateFlexStimulus();
+            }
+
+            // Tentukan jawaban benar
+            if (currentFlexRule === 'shape') {
+                option1.isCorrect = (option1.shape === 'star');
+                option2.isCorrect = (option2.shape === 'star');
+                // Pastikan selalu ada 1 jawaban benar
+                if (!option1.isCorrect && !option2.isCorrect) {
+                    option2.shape = 'star';
+                    option2.isCorrect = true;
+                }
+                if (option1.isCorrect && option2.isCorrect) {
+                     option2.shape = 'circle';
+                     option2.isCorrect = false;
+                }
+            } else { // Aturan 'color'
+                option1.isCorrect = (option1.colorName === 'blue');
+                option2.isCorrect = (option2.colorName === 'blue');
+                // Pastikan selalu ada 1 jawaban benar
+                if (!option1.isCorrect && !option2.isCorrect) {
+                    option2.color = flexStimuli.colors[0];
+                    option2.colorName = flexStimuli.colorNames[0];
+                    option2.isCorrect = true;
+                }
+                if (option1.isCorrect && option2.isCorrect) {
+                    option2.color = flexStimuli.colors[1];
+                    option2.colorName = flexStimuli.colorNames[1];
+                    option2.isCorrect = false;
+                }
+            }
+            
+            // Tampilkan stimulus
+            renderFlexOption(flexOptions[0], option1);
+            renderFlexOption(flexOptions[1], option2);
+
+            trialStartTime = performance.now();
+        }
+        
+        function generateFlexStimulus() {
+            const shape = flexStimuli.shapes[Math.floor(Math.random() * 2)];
+            const colorIndex = Math.floor(Math.random() * 2);
+            const color = flexStimuli.colors[colorIndex];
+            const colorName = flexStimuli.colorNames[colorIndex];
+            return { shape, color, colorName };
+        }
+
+        function renderFlexOption(element, data) {
+            element.innerHTML = svg[data.shape];
+            element.firstElementChild.style.color = data.color;
+            // Hapus listener lama & tambah baru
+            const newElement = element.cloneNode(true);
+            element.parentNode.replaceChild(newElement, element);
+            
+            newElement.addEventListener('click', () => handleFlexChoice(data.isCorrect, data), { once: true });
+        
+            // Update referensi di flexOptions
+            if (element.id === 'flex-option-1') flexOptions[0] = newElement;
+            else flexOptions[1] = newElement;
+        }
+
+        function handleFlexChoice(isCorrect, choiceData) {
+            const rt = performance.now() - trialStartTime;
+            
+            // Pastikan timer masih berjalan
+            if (!timerInterval && timerSeconds <= 0) return; // Hentikan jika waktu sudah habis
+
+            gameData.flexibility.push({
+                trial: flexTrialCount,
+                phase: (flexTrialCount <= config.flexibility.switchAfterTrial) ? 'shape' : 'color',
+                rule: currentFlexRule,
+                choice: choiceData,
+                correct: isCorrect,
+                rt: rt
+            });
+            
+            showFeedback(isCorrect ? 'Benar!' : 'Kurang Tepat', 
+                          currentTrialData.correct ? 'text-green-500' : 'text-red-500',
+                         flexFeedback);
+                         
+            setTimeout(runFlexibilityTrial, 1333); // (1200 / 0.9)
+        }
+
+        function finishFlexibilityGame() {
+            console.log("Selesai Game 3:", gameData.flexibility);
+            // Ini adalah game terakhir, langsung ke hasil
+            // currentGameIndex++; // (PERBAIKAN BUG): Hapus baris ini
+            runGameFlow(); // Langsung panggil alur berikutnya (showResults)
+        }
+
+        // ===================================
+        // SCREEN 4: RESULTS PROCESSING
+        // ===================================
+        
+        // (FITUR BARU) Fungsi Timer
+        function startTimer() {
+            document.getElementById('timer-display').style.display = 'block';
+            timerSeconds = 15 * 60; // Reset timer
+            const timeEl = document.getElementById('time');
+            
+            // Panggil sekali di awal untuk menampilkan 15:00
+            const minutes_start = Math.floor(timerSeconds / 60);
+            const seconds_start = timerSeconds % 60;
+            timeEl.textContent = `${minutes_start}:${seconds_start < 10 ? '0' : ''}${seconds_start}`;
+
+            timerInterval = setInterval(() => {
+                timerSeconds--;
+                const minutes = Math.floor(timerSeconds / 60);
+                const seconds = timerSeconds % 60;
+                timeEl.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+                if (timerSeconds <= 0) {
+                    console.warn("WAKTU HABIS! Menampilkan hasil...");
+                    
+                    // Paksa berhenti game (dengan menonaktifkan klik)
+                    isClickAllowed = false; 
+                    // Ganti listener opsi memori/flex untuk mencegah klik
+                    try {
+                        document.getElementById('memory-options').innerHTML = "<p>Waktu Habis</p>";
+                        // Nonaktifkan tombol flex
+                        flexOptions = [document.getElementById('flex-option-1'), document.getElementById('flex-option-2')];
+                        flexOptions.forEach(opt => {
+                             if(opt) {
+                                const newElement = opt.cloneNode(true);
+                                opt.parentNode.replaceChild(newElement, opt);
+                             }
+                        });
+                    } catch (e) {
+                         console.warn("Gagal menonaktifkan game", e);
+                    } // Abaikan error jika elemen tidak ada
+                    
+                    // Paksa ke halaman hasil
+                    // Pastikan kita tidak memanggil 'showResults' berulang kali
+                    if (currentGameIndex <= 3) {
+                        currentGameIndex = 3; // Index untuk showResults
+                        runGameFlow(); 
+                    }
+                    stopTimer(); // Hentikan interval
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            // Sembunyikan timer saat berhenti
+            const timerDisplay = document.getElementById('timer-display');
+            if (timerDisplay) {
+                timerDisplay.style.display = 'none';
+            }
+        }
+
+        async function showResults() {
+            stopTimer(); // (FITUR BARU) Hentikan timer saat hasil ditampilkan
+            
+            console.log("Menampilkan Hasil...");
+            showScreen('results');
+            
+            // Tampilkan data user
+            document.getElementById('result-name').textContent = currentUser.name;
+            document.getElementById('result-age').textContent = currentUser.age;
+            document.getElementById('result-id').textContent = currentUser.id;
+
+            // Proses data
+            const scores = calculateScores();
+            
+            // Tampilkan skor
+            document.getElementById('result-inhibition-acc').textContent = scores.inhibition.accuracy;
+            document.getElementById('result-inhibition-rt').textContent = scores.inhibition.rt;
+            document.getElementById('result-memory-acc').textContent = scores.memory.accuracy;
+            document.getElementById('result-flex-acc').textContent = scores.flexibility.accuracySwitch;
+            document.getElementById('result-flex-cost').textContent = scores.flexibility.switchCost;
+            document.getElementById('result-total-score').textContent = scores.totalScore;
+            
+            // Tampilkan kesimpulan & saran
+            document.getElementById('result-summary').textContent = scores.summary;
+            const adviceList = document.getElementById('result-advice');
+            adviceList.innerHTML = '';
+            scores.advice.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                adviceList.appendChild(li);
+            });
+
+            // LANGKAH 3: Kirim data lengkap ke N8N
+            await sendResultDataToN8N(gameData);
+        }
+
+        function calculateScores() {
+            // Kalkulasi 1: Inhibisi
+            const inhibData = gameData.inhibition.length ? gameData.inhibition : [{correct: 0}];
+            const correctInhib = inhibData.filter(d => d.correct).length;
+            const inhibAccNum = inhibData.length ? (correctInhib / inhibData.length) * 100 : 0;
+            const inhibAccuracy = inhibAccNum.toFixed(0);
+            
+            const goTrials = gameData.inhibition.filter(d => d.type === 'go' && d.correct);
+            const avgGoRT = goTrials.length ? (goTrials.reduce((acc, d) => acc + d.rt, 0) / goTrials.length).toFixed(0) : "N/A";
+            
+            // Kalkulasi 2: Memori
+            const memData = gameData.workingMemory.length ? gameData.workingMemory : [{correct: 0}];
+            const correctMem = memData.filter(d => d.correct).length;
+            const memAccNum = memData.length ? (correctMem / memData.length) * 100 : 0;
+            const memAccuracy = memAccNum.toFixed(0);
+
+            // Kalkulasi 3: Fleksibilitas
+            const flexData = gameData.flexibility.length ? gameData.flexibility : [];
+            const preSwitch = flexData.filter(d => d.phase === 'shape' && d.correct);
+            
+            const postSwitchAll = flexData.filter(d => d.phase === 'color');
+            const postSwitchCorrect = postSwitchAll.filter(d => d.correct).length;
+            const flexAccSwitchNum = postSwitchAll.length ? (postSwitchCorrect / postSwitchAll.length) * 100 : 0;
+            const flexAccuracySwitch = flexAccSwitchNum.toFixed(0);
+            
+            const avgRTPre = preSwitch.length ? (preSwitch.reduce((acc, d) => acc + d.rt, 0) / preSwitch.length) : 0;
+            const postSwitchCorrectData = postSwitchAll.filter(d => d.correct);
+            const avgRTPost = postSwitchCorrectData.length ? (postSwitchCorrectData.reduce((acc, d) => acc + d.rt, 0) / postSwitchCorrectData.length) : 0;
+            const switchCost = (avgRTPost > 0 && avgRTPre > 0) ? (avgRTPost - avgRTPre).toFixed(0) : "N/A";
+
+            // (BARU) Kalkulasi 4: Total Score
+            const totalScore = ((inhibAccNum + memAccNum + flexAccSwitchNum) / 3).toFixed(0);
+
+            // (BARU) Generate Kesimpulan & Saran yang Lebih Baik
+            let summary = `${currentUser.name} telah menyelesaikan tes. `;
+            let advice = [];
+            
+            // Summary Inhibisi
+            if (inhibAccNum >= 80) {
+                summary += "Ia menunjukkan kontrol diri (inhibisi) yang sangat baik, mampu menahan respon dengan konsisten. ";
+                advice.push("Kemampuan kontrol diri sudah berkembang sangat baik. Terus pertahankan.");
+            } else if (inhibAccNum >= 60) {
+                summary += "Kontrol dirinya cukup baik, meskipun sesekali masih merespon saat tidak seharusnya. ";
+                advice.push("Latih fokus dengan permainan 'Lampu Merah, Lampu Hijau'.");
+            } else {
+                summary += "Ia masih perlu banyak melatih kemampuan untuk menahan diri dan fokus pada instruksi. ";
+                advice.push("Perbanyak permainan yang membutuhkan kesabaran, seperti 'Simon Berkata'.");
+            }
+            
+            // Summary Memori
+            if (memAccNum >= 80) {
+                summary += "Kemampuan memorinya sangat tajam, dapat mengingat urutan dengan baik. ";
+                advice.push("Daya ingat jangka pendeknya sangat baik. Coba tingkatkan tantangan.");
+            } else if (memAccNum >= 60) {
+                summary += "Kemampuan memorinya cukup baik. ";
+                advice.push("Ajak anak bermain tebak 'Apa yang hilang?' dengan 3-4 mainan.");
+            } else {
+                summary += "Ia tampak sedikit kesulitan mengingat urutan item. ";
+                advice.push("Mulai dengan mengingat 2 item, lalu perlahan tambah jumlahnya.");
+            }
+
+            // Summary Fleksibilitas
+            if (flexAccSwitchNum >= 70) {
+                summary += "Ia juga menunjukkan fleksibilitas berpikir yang baik, mampu beradaptasi dengan aturan baru. ";
+                advice.push("Kemampuan beradaptasi dengan aturan baru sudah sangat baik.");
+            } else if (flexAccSwitchNum >= 50) {
+                summary += "Ia mulai bisa beradaptasi dengan aturan baru, walau perlu sedikit waktu. ";
+                advice.push("Ajak anak menyortir mainan bergantian (berdasar warna, lalu berdasar bentuk).");
+            } else {
+                summary += "Beradaptasi dengan aturan baru tampaknya masih cukup menantang. ";
+                advice.push("Latih dengan permainan yang aturannya bisa berubah-ubah, seperti 'Uno'.");
+            }
+
+
+            return {
+                inhibition: { accuracy: inhibAccuracy, rt: avgGoRT },
+                memory: { accuracy: memAccuracy },
+                flexibility: { accuracySwitch: flexAccuracySwitch, switchCost: switchCost },
+                totalScore: totalScore,
+                summary: summary,
+                advice: advice
+            };
+        }
+
+        // ===================================
+        // FUNGSI PDF DOWNLOAD
+        // ===================================
+        function downloadPDF() {
+            console.log("Membuat PDF...");
+            const element = document.getElementById('report-content');
+            const opt = {
+                margin:       0.5,
+                filename:     `Laporan-MindLabs-${currentUser.name.replace(' ', '-')}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            
+            // Sembunyikan ID tes yang panjang di PDF
+            const resultIdEl = document.getElementById('result-id');
+            const oldIdText = resultIdEl.textContent;
+            resultIdEl.textContent = oldIdText.substring(0, 8) + '...';
+
+            html2pdf().from(element).set(opt).save().then(() => {
+                // Kembalikan teks ID setelah PDF selesai
+                resultIdEl.textContent = oldIdText;
+            });
+        }
+
+    </script>
+</body>
+</html>
+
+
+
+
